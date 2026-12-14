@@ -1,8 +1,8 @@
 # mise-flutter — Development Specification
 
 Status: implementation-ready
-Target release: `v0.1.0`
-Last updated: 2026-11-10
+Target release: `v0.1.1`
+Last updated: 2026-12-14
 Implementer: pi
 Companion research: [`RESEARCH.md`](./RESEARCH.md)
 
@@ -54,7 +54,7 @@ conflicts with this document, stop and record the conflict in
 | R9 | Reproducibility | `mise lock` records per-platform URLs and checksums for archive-backed versions; `mise install --locked` works for them |
 | R10 | Real project quality | README, LICENSE, CI, tests, release instructions, and no secrets or machine-specific paths |
 
-Out of scope for `v0.1.0`:
+Out of scope for `v0.1.1`:
 
 - Building Flutter from source / custom engines.
 - `dev` channel (obsolete; reject with a pointer to `main`).
@@ -415,7 +415,7 @@ the request itself).
 ```lua
 PLUGIN = {
     name = "flutter",
-    version = "0.1.0",
+    version = "0.1.1",
     description = "Install the Flutter SDK with mise (stable, beta, main, commits)",
     homepage = "https://github.com/Minessential/mise-flutter",
     license = "MIT",
@@ -633,8 +633,9 @@ Optional, in order:
 1. `MISE_FLUTTER_REVISION` from the marker's `framework_revision`, or from
    `bin/cache/flutter.version.json`.
 2. `MISE_FLUTTER_CHANNEL` from the marker's `channel`, or the version file.
-3. `MISE_FLUTTER_DART_VERSION`:
+3. `FLUTTER_DART_VERSION`:
    - actual: contents of `bin/cache/dart-sdk/version`, trimmed;
+   - else `dartSdkVersion` from `bin/cache/flutter.version.json`;
    - else expected: marker `dart_sdk_version`;
    - omit if neither.
 4. `DART_SDK` = `<root>/bin/cache/dart-sdk` only if that directory exists.
@@ -736,7 +737,7 @@ first use and executes it. Therefore:
 3. Marker `dart_sdk_version` (expected, from the official release index).
 4. Unknown.
 
-`EnvKeys` returns `MISE_FLUTTER_DART_VERSION` from (1), else (2), else (3).
+`EnvKeys` returns `FLUTTER_DART_VERSION` from (1), else (2), else (3).
 
 For archive installs, the expected version comes from the release index, so the
 variable is available immediately even before the SDK is downloaded. For Git
@@ -1023,7 +1024,8 @@ Assertions:
 4. `mise exec -- flutter --version` prints the fixture string (the shim path is
    exercised).
 5. `mise env` contains `FLUTTER_ROOT`, `PATH` with `<root>/bin`,
-   `MISE_FLUTTER_DART_VERSION = 7.7.7`, and no `DART_SDK` before bootstrap.
+   `FLUTTER_DART_VERSION = 7.7.7`, and no `DART_SDK` before bootstrap. Assert
+   that `MISE_FLUTTER_DART_VERSION` is absent.
 6. `mise install flutter@9.9.10-0.1.pre` installs the beta fixture.
 7. `mise install flutter@git-<released fixture sha>` uses the archive (assert the
    marker source/sha), not Git.
@@ -1199,13 +1201,13 @@ it out of the Windows-critical path.
 
 1. Set `metadata.lua` `version` to the new release.
 2. Update README examples if behavior changed.
-3. Commit, tag `v0.1.0` (annotated), push the tag.
+3. Commit, tag `v0.1.1` (annotated), push the tag.
 4. Users pin:
    ```toml
    [plugins]
-   flutter = "https://github.com/Minessential/mise-flutter#v0.1.0"
+   flutter = "https://github.com/Minessential/mise-flutter#v0.1.1"
    ```
-5. `mise plugins install flutter 'https://github.com/Minessential/mise-flutter#v0.1.0'`.
+5. `mise plugins install flutter 'https://github.com/Minessential/mise-flutter#v0.1.1'`.
 6. No registry entry. The README must explain that mise does not accept new
    asdf/vfox-backed tools into the registry, and that the repository URL is the
    distribution channel.
@@ -1289,7 +1291,7 @@ Files: `hooks/env_keys.lua`.
 
 Acceptance:
 
-- `mise env` shows `FLUTTER_ROOT`, `PATH`, and `MISE_FLUTTER_DART_VERSION` from
+- `mise env` shows `FLUTTER_ROOT`, `PATH`, and `FLUTTER_DART_VERSION` from
   the marker.
 - After creating `bin/cache/dart-sdk/version`, `mise env` shows `DART_SDK` and
   the actual version.
@@ -1385,7 +1387,7 @@ The README must contain these sections, in this order:
 4. **Install**:
    ```toml
    [plugins]
-   flutter = "https://github.com/Minessential/mise-flutter#v0.1.0"
+   flutter = "https://github.com/Minessential/mise-flutter#v0.1.1"
 
    [tools]
    flutter = "stable"
@@ -1399,7 +1401,7 @@ The README must contain these sections, in this order:
    `git-<sha>`, exact, plus examples. Mention `--pin` / exact versions for
    reproducible CI.
 6. **Dart** — explain the bundled Dart, `dart --version`, `DART_SDK`,
-   `MISE_FLUTTER_DART_VERSION`, `bootstrap`, and the "do not install a separate
+   `FLUTTER_DART_VERSION`, `bootstrap`, and the "do not install a separate
    dart tool" warning.
 7. **Options** — a table with `bootstrap` (default false), `FLUTTER_STORAGE_BASE_URL`
    mirror, and any additional option actually implemented.

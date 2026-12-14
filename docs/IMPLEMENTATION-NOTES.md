@@ -1,7 +1,15 @@
-# Implementation notes — v0.1.0
+# Implementation notes — v0.1.1
 
 ## Decisions and deviations
 
+- DESIGN §6.6 originally specified `MISE_FLUTTER_DART_VERSION`. On Windows
+  with mise 2026.12.7, the next `mise hook-env` treated it as a request for
+  the nonexistent `flutter-dart` tool. The plugin now exports
+  `FLUTTER_DART_VERSION`. A compatibility alias would trigger the same warning,
+  so scripts must switch to the new name.
+- Windows mise can create a junction for `mise plugins link`. Git Bash cleanup
+  can follow that junction into the checkout. Test scripts link only to copies
+  of the plugin inside the test directory and use Python for cleanup.
 - **Windows arm64:** follows DESIGN §5.1/§5.2 (x64 under emulation, warning),
   not the contradictory rejection in §0. Native arm64 is not claimed.
 - **Main snapshot ordering:** `Available` names snapshots

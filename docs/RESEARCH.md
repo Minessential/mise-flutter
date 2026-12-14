@@ -240,6 +240,14 @@ Implication: putting `<root>/bin` on `PATH` provides the correct Dart version
 automatically, and Dart metadata is available from small files without network
 access.
 
+### 3.14 `MISE_<TOOL>_VERSION` is parsed as a tool request
+
+On Windows with mise 2026.12.7, passing `MISE_FLUTTER_DART_VERSION=3.7.2` to
+`mise hook-env -s pwsh` caused a lookup for `flutter-dart@3.7.2` and a warning
+that the tool was missing from the registry. With `FLUTTER_DART_VERSION=3.7.2`
+the same command produced no such warning. `MISE_FLUTTER_REVISION` and
+`MISE_FLUTTER_CHANNEL` do not match this pattern and remain unchanged.
+
 ## 4. Flutter release index facts (2026-11-10)
 
 ### 4.1 Shape

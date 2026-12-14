@@ -34,7 +34,9 @@ elif mode == 'marker':
 elif mode == 'env':
     data = json.loads(Path(sys.argv[2]).read_text())
     version, bootstrapped = sys.argv[3:5]
-    assert data['MISE_FLUTTER_DART_VERSION'] == version, data
+    assert data['FLUTTER_DART_VERSION'] == version, data
+    # The old key makes the next hook-env request a nonexistent flutter-dart tool.
+    assert 'MISE_FLUTTER_DART_VERSION' not in data
     assert str(Path(data['FLUTTER_ROOT']) / 'bin').replace('\\', '/') in data['PATH'].replace('\\', '/'), data
     assert data['MISE_FLUTTER_CHANNEL'] == 'stable', data
     assert len(data['MISE_FLUTTER_REVISION']) == 40, data

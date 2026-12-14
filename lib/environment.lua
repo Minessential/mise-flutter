@@ -24,7 +24,7 @@ function M.keys(ctx)
   end
   add("MISE_FLUTTER_REVISION", marker.framework_revision or info.frameworkRevision)
   add("MISE_FLUTTER_CHANNEL", marker.channel or info.channel)
-  add("MISE_FLUTTER_DART_VERSION", install.detect_dart_version(ctx.path))
+  add("FLUTTER_DART_VERSION", install.detect_dart_version(ctx.path))
   local stat = file.stat(dart)
   if stat and stat.is_dir then
     add("DART_SDK", dart)

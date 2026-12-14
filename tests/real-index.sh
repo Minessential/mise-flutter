@@ -13,7 +13,7 @@ export MISE_HTTP_RETRIES=2
 server_pid=
 cleanup() {
   if [[ -n "$server_pid" ]]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi
-  rm -rf "$TEST_DIR"
+  remove_test_directory "$TEST_DIR"
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
@@ -25,7 +25,7 @@ for _ in {1..300}; do [[ -s "$TEST_DIR/port" ]] && break; sleep .1; done
 port=$(<"$TEST_DIR/port")
 touch "$TEST_DIR/requests"
 cd "$TEST_DIR/project"
-mise plugins link flutter "$REPO"
+mise plugins link flutter "$TEST_DIR/plugin"
 mise ls-remote flutter > versions
 grep -qx 3.47.9 versions
 grep -qx stable versions

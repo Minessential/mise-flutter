@@ -17,7 +17,7 @@ export LOCALAPPDATA="$TEST_DIR/home/.local-appdata"
 export PUB_CACHE="$TEST_DIR/pub-cache"
 cd "$TEST_DIR/project"
 printf '[tools]\nflutter = { version = "3.47.9", bootstrap = %s }\n' "$bootstrap" > mise.toml
-mise plugins link --force flutter "$REPO"
+mise plugins link --force flutter "$TEST_DIR/plugin"
 start=$SECONDS
 mise install
 mise exec -- flutter --suppress-analytics --version > version
@@ -44,7 +44,8 @@ assert marker['bootstrapped'] == (sys.argv[2] == 'true')
 assert (root / 'bin/cache/dart-sdk/version').is_file()
 env = json.loads(Path('environment').read_text())
 assert Path(env['DART_SDK']).is_dir()
-assert env['MISE_FLUTTER_DART_VERSION'].split()[0] in Path('dart-version').read_text()
+assert 'MISE_FLUTTER_DART_VERSION' not in env
+assert env['FLUTTER_DART_VERSION'].split()[0] in Path('dart-version').read_text()
 PY
 if [[ $(uname -s) = Darwin ]]; then
   root=$(<where.txt)

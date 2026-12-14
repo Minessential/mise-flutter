@@ -10,7 +10,7 @@ source "$REPO/tests/lib/python.sh"
 server_pid=
 cleanup() {
   if [[ -n "$server_pid" ]]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi
-  rm -rf "$TEST_DIR"
+  remove_test_directory "$TEST_DIR"
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
@@ -37,7 +37,7 @@ export FLUTTER_STORAGE_BASE_URL="http://127.0.0.1:$port/good"
 export MISE_URL_REPLACEMENTS="{\"https://api.github.com/\":\"http://127.0.0.1:$port/api/\"}"
 mkdir -p "$TEST_DIR/project"
 cd "$TEST_DIR/project"
-mise plugins link flutter "$REPO"
+mise plugins link flutter "$TEST_DIR/plugin"
 
 # Run pure Lua assertions through mise's actual Lua runtime, in a disposable copy.
 mkdir -p "$TEST_DIR/unit/hooks" "$TEST_DIR/unit/lib"
@@ -47,7 +47,7 @@ printf 'function PLUGIN:Available(ctx) return require("unit").run() end\n' > "$T
 mise plugins link --force flutter "$TEST_DIR/unit"
 mise ls-remote flutter > "$TEST_DIR/unit-result"
 grep -qx 9.9.9 "$TEST_DIR/unit-result"
-mise plugins link --force flutter "$REPO"
+mise plugins link --force flutter "$TEST_DIR/plugin"
 mise cache clear flutter
 
 mise ls-remote flutter > versions
@@ -209,7 +209,7 @@ mise prune
 [[ ! -d "$MISE_DATA_DIR/installs/flutter/git-$third" ]]
 mise uninstall flutter@stable
 export MISE_DATA_DIR="$TEST_DIR/data dir (spaces)"
-mise plugins link flutter "$REPO"
+mise plugins link flutter "$TEST_DIR/plugin"
 project stable true
 mise install
 mise exec -- flutter --version > flutter-version

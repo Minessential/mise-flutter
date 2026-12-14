@@ -60,7 +60,7 @@ Declare the plugin and the Flutter version in `mise.toml`:
 
 ```toml
 [plugins]
-flutter = "https://github.com/Minessential/mise-flutter#v0.1.0"
+flutter = "https://github.com/Minessential/mise-flutter#v0.1.1"
 
 [tools]
 flutter = "stable"
@@ -73,11 +73,11 @@ mise install
 Or from the command line:
 
 ```sh
-mise plugins install flutter 'https://github.com/Minessential/mise-flutter#v0.1.0'
+mise plugins install flutter 'https://github.com/Minessential/mise-flutter#v0.1.1'
 mise use -g flutter@stable
 ```
 
-Pinning the plugin to a tag (`#v0.1.0`) or a full commit SHA is recommended. A
+Pinning the plugin to a tag (`#v0.1.1`) or a full commit SHA is recommended. A
 branch moves; a tag or commit does not.
 
 ### Reverting to the built-in backend
@@ -203,9 +203,12 @@ The plugin sets:
 | `FLUTTER_ROOT` | the Flutter SDK directory |
 | `PATH` | `<flutter>/bin` |
 | `DART_SDK` | `<flutter>/bin/cache/dart-sdk`, once it exists |
-| `MISE_FLUTTER_DART_VERSION` | the actual Dart version, or the index's expected version when known before the SDK is downloaded |
+| `FLUTTER_DART_VERSION` | the actual Dart version, or the index's expected version when known before the SDK is downloaded |
 | `MISE_FLUTTER_REVISION` | the release hash or Git commit |
 | `MISE_FLUTTER_CHANNEL` | `stable`, `beta`, `main`, or `unknown` |
+
+If you used an earlier build, update scripts, CI jobs and editor tasks to read
+`FLUTTER_DART_VERSION`. The plugin no longer exports `MISE_FLUTTER_DART_VERSION`.
 
 ### Lazy by default
 
@@ -388,6 +391,12 @@ the downloaded archive did not match the expected layout; run with
 A separate `dart` tool is configured. Remove it from `mise.toml`; use Flutter's
 bundled Dart instead. `mise exec -- sh -c 'dart --version'` bypasses mise's
 tool routing for a quick check.
+
+**`mise hook-env` warns about `flutter-dart`**
+
+mise reads `MISE_FLUTTER_DART_VERSION` as a version request for a tool named
+`flutter-dart`. Update the plugin and open a fresh terminal. If the warning
+persists, check your shell profile and project scripts for the old variable.
 
 **The install fails with `Dart SDK bootstrap failed`**
 Only happens with `bootstrap = true`. Check network access to `pub.dev`, set
