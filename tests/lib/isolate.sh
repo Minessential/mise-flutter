@@ -28,7 +28,7 @@ mkdir -p "$1/plugin"
 cp -R "$REPO/metadata.lua" "$REPO/hooks" "$REPO/lib" "$1/plugin/"
 
 remove_test_directory() {
-  cd "$REPO"
+  cd "$REPO" || return 1
   # Python 3.8+ removes Windows junctions without traversing them.
   "$PYTHON" - "$1" <<'PY'
 from pathlib import Path

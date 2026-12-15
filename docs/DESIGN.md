@@ -1185,9 +1185,9 @@ it out of the Windows-critical path.
 
 ### 11.2 `.github/workflows/ci.yml`
 
-- `lint` job: Ubuntu, `jdx/mise-action@v2`, `mise run lint`.
+- `lint` job: Ubuntu, `jdx/mise-action@v5.6.1`, `mise run lint`.
 - `fixture` job: matrix `ubuntu-latest`, `macos-14`, `windows-latest`; checkout,
-  `jdx/mise-action@v2`, `bash tests/integration.sh` (Windows uses Git Bash).
+  `jdx/mise-action@v5.6.1`, `bash tests/integration.sh` (Windows uses Git Bash).
 - `real-index` job: Ubuntu + macOS; isolated env; `mise lock` cross-platform;
   assert URLs/checksums; no big downloads.
 - `real-install` job: `workflow_dispatch` only (no scheduled run); matrix all

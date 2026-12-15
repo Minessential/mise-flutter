@@ -2,6 +2,9 @@
 
 ## Decisions and deviations
 
+- CI uses `jdx/mise-action` v5.6.1 pinned by commit. The v2 action required
+  `unzip` on Windows, which was missing on the hosted runner. The new action
+  uses PowerShell `Expand-Archive` and still installs mise 2026.11.4.
 - DESIGN §6.6 originally specified `MISE_FLUTTER_DART_VERSION`. On Windows
   with mise 2026.12.7, the next `mise hook-env` treated it as a request for
   the nonexistent `flutter-dart` tool. The plugin now exports
